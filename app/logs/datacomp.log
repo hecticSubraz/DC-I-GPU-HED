@@ -1,0 +1,264 @@
+2025-11-12 19:14:27.638 [JavaFX-Launcher] INFO  com.datacomp.ui.DataCompApp - Initializing DataComp application
+2025-11-12 19:14:27.912 [JavaFX Application Thread] INFO  com.datacomp.ui.MainViewController - Initializing main view controller
+2025-11-12 19:14:28.128 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application started successfully
+2025-11-12 19:14:44.663 [pool-3-thread-1] INFO  com.datacomp.service.gpu.GpuFrequencyService - Selected GPU device: NVIDIA GeForce RTX 3050 Ti Laptop GPU CL_DEVICE_TYPE_GPU (available)
+2025-11-12 19:14:45.388 [pool-3-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU compression service initialized: GPU Compression (TornadoVM)
+2025-11-12 19:14:45.388 [pool-3-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - Chunk size: 512 MB, Batch size: 4 chunks
+2025-11-12 19:14:45.419 [pool-3-thread-1] INFO  com.datacomp.service.ServiceFactory - Using GPU compression service
+2025-11-12 19:14:45.440 [pool-3-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Compressing indexmultimedia.pdf (33011 bytes, {:.2f} GB) into 3.074388951063156E-5 chunks of 1 MB
+2025-11-12 19:14:45.891 [pool-3-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU compression failed, falling back to CPU
+java.io.IOException: Chunk compression failed
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithGpu(GpuCompressionService.java:219)
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithStages(GpuCompressionService.java:115)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:299)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:286)
+	at javafx.graphics@21.0.1/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.RuntimeException: Failed to compress chunk 0
+	at com.datacomp.service.gpu.GpuCompressionService.lambda$compressWithGpu$1(GpuCompressionService.java:202)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	... 3 common frames omitted
+Caused by: java.lang.RuntimeException: GPU chunk compression failed
+	at com.datacomp.service.gpu.GpuCompressionService.compressChunkOnGpu(GpuCompressionService.java:369)
+	at com.datacomp.service.gpu.GpuCompressionService.lambda$compressWithGpu$1(GpuCompressionService.java:199)
+	... 4 common frames omitted
+Caused by: java.lang.RuntimeException: No Huffman code for symbol 37 at position 0. This indicates a bug in frequency counting or code generation.
+	at com.datacomp.service.gpu.GpuCompressionService.encodeChunkOnCpu(GpuCompressionService.java:430)
+	at com.datacomp.service.gpu.GpuCompressionService.compressChunkOnGpu(GpuCompressionService.java:339)
+	... 5 common frames omitted
+2025-11-12 19:14:45.893 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Compressing indexmultimedia.pdf (33011 bytes, {:.2f} GB) into 3.074388951063156E-5 chunks
+2025-11-12 19:14:45.894 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1: Compressing chunks (memory-efficient streaming)...
+2025-11-12 19:14:46.021 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 1/1 compressed: 33011 -> 31275 bytes (ratio: {:.2f}%, 94.74114689043046ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:14:46.022 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1: All data flushed to temp file
+2025-11-12 19:14:46.022 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1 complete: 31275 bytes ({:.2f} GB) compressed to temp file
+2025-11-12 19:14:46.022 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 2: Assembling final compressed file...
+2025-11-12 19:14:46.023 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Header written (1 chunks metadata)
+2025-11-12 19:14:46.035 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied 31275 bytes ({:.2f} GB) of compressed data to final file
+2025-11-12 19:14:46.136 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Compression complete: 33011 -> 31934 bytes ({:.2f}%) in {:.2f}s ({:.2f} MB/s)
+2025-11-12 19:14:46.136 [pool-3-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - SUCCESS: Final file size verified: {:.2f} GB
+2025-11-12 19:15:27.856 [pool-3-thread-1] INFO  com.datacomp.service.gpu.GpuFrequencyService - Selected GPU device: NVIDIA GeForce RTX 3050 Ti Laptop GPU CL_DEVICE_TYPE_GPU (available)
+2025-11-12 19:49:21.909 [JavaFX-Launcher] INFO  com.datacomp.ui.DataCompApp - Initializing DataComp application
+2025-11-12 19:49:22.155 [JavaFX Application Thread] INFO  com.datacomp.ui.MainViewController - Initializing main view controller
+2025-11-12 19:49:22.363 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application started successfully
+2025-11-12 19:50:01.424 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuFrequencyService - Selected GPU device: NVIDIA GeForce RTX 3050 Ti Laptop GPU CL_DEVICE_TYPE_GPU (available)
+2025-11-12 19:50:01.892 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU compression service initialized: GPU Compression (TornadoVM)
+2025-11-12 19:50:01.892 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - Chunk size: 512 MB, Batch size: 4 chunks
+2025-11-12 19:50:01.927 [pool-2-thread-1] INFO  com.datacomp.service.ServiceFactory - Using GPU compression service
+2025-11-12 19:50:01.961 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Compressing videoplayback (3).mp4 (16514749972 bytes, {:.2f} GB) into 15.380559463053942 chunks of 31 MB
+2025-11-12 19:50:04.698 [pool-3-thread-1] INFO  com.datacomp.util.GpuBufferManager - GPU Buffer Manager initialized
+2025-11-12 19:50:05.342 [pool-3-thread-2] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:50:05.342 [pool-3-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:50:11.063 [pool-3-thread-2] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:50:15.960 [pool-3-thread-2] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:50:17.179 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Chunk 1/31 compressed: 536870912 -> 536870912 bytes ({:.2f}%)
+2025-11-12 19:50:17.180 [pool-2-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU compression failed, falling back to CPU
+java.io.IOException: Chunk compression failed
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithGpu(GpuCompressionService.java:225)
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithStages(GpuCompressionService.java:121)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:299)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:286)
+	at javafx.graphics@21.0.1/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3541)
+	at java.base/java.io.ByteArrayOutputStream.ensureCapacity(ByteArrayOutputStream.java:100)
+	at java.base/java.io.ByteArrayOutputStream.write(ByteArrayOutputStream.java:112)
+	at com.datacomp.service.gpu.GpuCompressionService$BitOutputStream.writeBits(GpuCompressionService.java:734)
+	at com.datacomp.service.gpu.GpuCompressionService.encodeChunkOnCpu(GpuCompressionService.java:481)
+	at com.datacomp.service.gpu.GpuCompressionService.compressChunkOnGpu(GpuCompressionService.java:351)
+	at com.datacomp.service.gpu.GpuCompressionService.lambda$compressWithGpu$1(GpuCompressionService.java:205)
+	at com.datacomp.service.gpu.GpuCompressionService$$Lambda/0x0000019f284ff5c8.get(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	... 1 common frames omitted
+2025-11-12 19:50:17.188 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Compressing videoplayback (3).mp4 (16514749972 bytes, {:.2f} GB) into 15.380559463053942 chunks
+2025-11-12 19:50:17.192 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1: Compressing chunks (memory-efficient streaming)...
+2025-11-12 19:50:26.652 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 1/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:50:35.424 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 2/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:50:43.833 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 3/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:50:52.209 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 4/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:00.331 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 5/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:08.110 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 6/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:15.874 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 7/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:23.607 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 8/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:31.456 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 9/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:39.284 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 10/31 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:51:46.728 [pool-2-thread-1] ERROR com.datacomp.service.cpu.CpuCompressionService - Compression failed for file: C:\Users\Lenovo\Downloads\videoplayback (3).mp4
+java.io.IOException: There is not enough space on the disk
+	at java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method)
+	at java.base/sun.nio.ch.FileDispatcherImpl.write(FileDispatcherImpl.java:75)
+	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:137)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:102)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:72)
+	at java.base/sun.nio.ch.FileChannelImpl.write(FileChannelImpl.java:300)
+	at java.base/sun.nio.ch.ChannelOutputStream.writeFully(ChannelOutputStream.java:68)
+	at java.base/sun.nio.ch.ChannelOutputStream.write(ChannelOutputStream.java:105)
+	at java.base/java.io.BufferedOutputStream.implWrite(BufferedOutputStream.java:217)
+	at java.base/java.io.BufferedOutputStream.write(BufferedOutputStream.java:200)
+	at java.base/java.io.DataOutputStream.write(DataOutputStream.java:115)
+	at java.base/java.io.FilterOutputStream.write(FilterOutputStream.java:110)
+	at com.datacomp.service.cpu.CpuCompressionService.compressWithStages(CpuCompressionService.java:184)
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithStages(GpuCompressionService.java:125)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:299)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:286)
+	at javafx.graphics@21.0.1/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-11-12 19:51:46.729 [pool-2-thread-1] ERROR com.datacomp.service.cpu.CpuCompressionService - File size: 16514749972 bytes ({:.2f} GB), Chunks: 15.380559463053942
+2025-11-12 19:51:46.729 [pool-2-thread-1] ERROR com.datacomp.service.cpu.CpuCompressionService - Temp file exists: true, Output exists: false
+2025-11-12 19:51:46.816 [JavaFX Application Thread] ERROR com.datacomp.ui.CompressController - Compression failed
+java.io.IOException: Compression failed: There is not enough space on the disk
+	at com.datacomp.service.cpu.CpuCompressionService.compressWithStages(CpuCompressionService.java:342)
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithStages(GpuCompressionService.java:125)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:299)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:286)
+	at javafx.graphics@21.0.1/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: There is not enough space on the disk
+	at java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method)
+	at java.base/sun.nio.ch.FileDispatcherImpl.write(FileDispatcherImpl.java:75)
+	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:137)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:102)
+	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:72)
+	at java.base/sun.nio.ch.FileChannelImpl.write(FileChannelImpl.java:300)
+	at java.base/sun.nio.ch.ChannelOutputStream.writeFully(ChannelOutputStream.java:68)
+	at java.base/sun.nio.ch.ChannelOutputStream.write(ChannelOutputStream.java:105)
+	at java.base/java.io.BufferedOutputStream.implWrite(BufferedOutputStream.java:217)
+	at java.base/java.io.BufferedOutputStream.write(BufferedOutputStream.java:200)
+	at java.base/java.io.DataOutputStream.write(DataOutputStream.java:115)
+	at java.base/java.io.FilterOutputStream.write(FilterOutputStream.java:110)
+	at com.datacomp.service.cpu.CpuCompressionService.compressWithStages(CpuCompressionService.java:184)
+	... 10 common frames omitted
+2025-11-12 19:53:11.115 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuFrequencyService - Selected GPU device: NVIDIA GeForce RTX 3050 Ti Laptop GPU CL_DEVICE_TYPE_GPU (available)
+2025-11-12 19:53:11.173 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU compression service initialized: GPU Compression (TornadoVM)
+2025-11-12 19:53:11.173 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - Chunk size: 512 MB, Batch size: 4 chunks
+2025-11-12 19:53:11.203 [pool-2-thread-1] INFO  com.datacomp.service.ServiceFactory - Using GPU compression service
+2025-11-12 19:53:11.233 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Compressing videoplayback.webm (3681388278 bytes, {:.2f} GB) into 3.428560009226203 chunks of 7 MB
+2025-11-12 19:53:13.678 [pool-4-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:53:13.698 [pool-4-thread-2] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:53:23.397 [pool-4-thread-2] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:53:23.482 [pool-4-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU histogram failed, falling back to CPU: Index 64 out of bounds for length 64
+2025-11-12 19:53:23.988 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Chunk 1/7 compressed: 536870912 -> 536870912 bytes ({:.2f}%)
+2025-11-12 19:53:25.001 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Chunk 2/7 compressed: 536870912 -> 536870912 bytes ({:.2f}%)
+2025-11-12 19:53:28.096 [pool-2-thread-1] WARN  com.datacomp.service.gpu.GpuCompressionService - GPU compression failed, falling back to CPU
+java.io.IOException: Chunk compression failed
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithGpu(GpuCompressionService.java:225)
+	at com.datacomp.service.gpu.GpuCompressionService.compressWithStages(GpuCompressionService.java:121)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:299)
+	at com.datacomp.ui.CompressController$2.call(CompressController.java:286)
+	at javafx.graphics@21.0.1/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3541)
+	at java.base/java.io.ByteArrayOutputStream.ensureCapacity(ByteArrayOutputStream.java:100)
+	at java.base/java.io.ByteArrayOutputStream.write(ByteArrayOutputStream.java:112)
+	at com.datacomp.service.gpu.GpuCompressionService$BitOutputStream.writeBits(GpuCompressionService.java:734)
+	at com.datacomp.service.gpu.GpuCompressionService.encodeChunkOnCpu(GpuCompressionService.java:481)
+	at com.datacomp.service.gpu.GpuCompressionService.compressChunkOnGpu(GpuCompressionService.java:351)
+	at com.datacomp.service.gpu.GpuCompressionService.lambda$compressWithGpu$1(GpuCompressionService.java:205)
+	at com.datacomp.service.gpu.GpuCompressionService$$Lambda/0x0000019f284ff5c8.get(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	... 1 common frames omitted
+2025-11-12 19:53:28.097 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Compressing videoplayback.webm (3681388278 bytes, {:.2f} GB) into 3.428560009226203 chunks
+2025-11-12 19:53:28.097 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1: Compressing chunks (memory-efficient streaming)...
+2025-11-12 19:53:36.444 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 1/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:53:44.461 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 2/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:53:52.179 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 3/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:53:59.848 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 4/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:54:07.927 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 5/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:54:15.570 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 6/7 compressed: 536870912 -> 536870912 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:54:22.152 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Chunk 7/7 compressed: 460162806 -> 460162806 bytes (ratio: {:.2f}%, 100.0ms) [{:.1f}% complete, {:.2f}/{:.2f} GB]
+2025-11-12 19:54:22.152 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1: All data flushed to temp file
+2025-11-12 19:54:22.153 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 1 complete: 3681388278 bytes ({:.2f} GB) compressed to temp file
+2025-11-12 19:54:22.153 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Phase 2: Assembling final compressed file...
+2025-11-12 19:54:22.155 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Header written (7 chunks metadata)
+2025-11-12 19:54:22.219 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.268 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.351 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.459 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.591 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.701 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.807 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:22.917 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.029 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.142 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.259 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.378 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.486 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.599 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.704 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.817 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:23.928 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.043 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.154 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.262 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.386 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.495 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.607 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.714 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.826 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:24.935 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.050 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.155 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.263 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.372 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.477 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.586 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.690 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.799 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.907 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied {:.2f} GB / {:.2f} GB ({:.1f}%)
+2025-11-12 19:54:25.917 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Copied 3681388278 bytes ({:.2f} GB) of compressed data to final file
+2025-11-12 19:54:26.018 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - Compression complete: 3681388278 -> 3681392368 bytes ({:.2f}%) in {:.2f}s ({:.2f} MB/s)
+2025-11-12 19:54:26.018 [pool-2-thread-1] INFO  com.datacomp.service.cpu.CpuCompressionService - SUCCESS: Final file size verified: {:.2f} GB
+2025-11-12 19:54:49.678 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application stopping
+2025-11-12 19:58:29.214 [JavaFX-Launcher] INFO  com.datacomp.ui.DataCompApp - Initializing DataComp application
+2025-11-12 19:58:29.451 [JavaFX Application Thread] INFO  com.datacomp.ui.MainViewController - Initializing main view controller
+2025-11-12 19:58:29.650 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application started successfully
+2025-11-12 19:58:47.520 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuFrequencyService - Selected GPU device: NVIDIA GeForce RTX 3050 Ti Laptop GPU CL_DEVICE_TYPE_GPU (available)
+2025-11-12 19:58:47.960 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU compression service initialized: GPU Compression (TornadoVM)
+2025-11-12 19:58:47.961 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - Chunk size: 512 MB, Batch size: 4 chunks
+2025-11-12 19:58:47.995 [pool-2-thread-1] INFO  com.datacomp.service.ServiceFactory - Using GPU compression service
+2025-11-12 19:58:48.021 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Decompressing videoplayback.webm.dcz to videoplayback.webm
+2025-11-12 19:58:48.026 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Decompressing 7 chunks, original size: 3681388278 bytes ({:.2f} GB)
+2025-11-12 20:01:14.564 [pool-2-thread-1] INFO  com.datacomp.service.gpu.GpuCompressionService - GPU Decompression complete: 3681388278 bytes in {:.2f}s ({:.2f} MB/s)
+2025-11-12 20:01:14.574 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor - Memory Monitor initialized
+2025-11-12 20:01:14.575 [pool-2-thread-1] INFO  com.datacomp.util.GpuBufferManager - GPU Buffer Manager initialized
+2025-11-12 20:01:14.577 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor - Memory Status after [GPU Decompression: videoplayback.webm.dcz]:
+2025-11-12 20:01:14.577 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor -   Heap: 960.7239761352539 MB used / 3641.0 MB max (26.386266853481295%)
+2025-11-12 20:01:14.577 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor -   Non-Heap: 72.23736572265625 MB used / -9.5367431640625E-7 MB max
+2025-11-12 20:01:14.577 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor -   GPU Buffers: 0.0 MB allocated
+2025-11-12 20:01:14.577 [pool-2-thread-1] INFO  com.datacomp.util.MemoryMonitor -   Total Operations: 1
+2025-11-12 20:01:39.581 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application stopping
+2025-11-12 20:04:22.409 [JavaFX-Launcher] INFO  com.datacomp.ui.DataCompApp - Initializing DataComp application
+2025-11-12 20:04:22.627 [JavaFX Application Thread] INFO  com.datacomp.ui.MainViewController - Initializing main view controller
+2025-11-12 20:04:22.813 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application started successfully
+2025-11-12 20:04:42.390 [JavaFX Application Thread] INFO  com.datacomp.ui.DataCompApp - Application stopping
